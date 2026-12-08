@@ -1,0 +1,37 @@
+# rclone-mount configuration.
+# This file is sourced by rclone-mount.sh, so it is plain bash.
+# Edit it, then restart the service.
+
+# Remote to mount. Must exist in rclone.conf and end with ':'.
+REMOTE="cloud:"
+
+# Mount point.
+MOUNT="$HOME/cloud"
+
+# rclone mount subcommand. install.sh writes the right value:
+#   macOS   -> nfsmount
+#   Linux   -> mount (FUSE)
+#   Windows -> mount (WinFsp)
+MOUNT_CMD="mount"
+
+# How long to wait for the remote at startup, in seconds.
+WAIT_SECONDS=60
+
+# rclone rc address. Used on Windows only, for graceful unmount and
+# stale-mount cleanup. macOS/Linux ignore it and rely on the supervisor.
+RC_ADDR="127.0.0.1:5573"
+
+# Log file. Empty = let the supervisor capture output.
+# Windows default (written by install.sh): ~/.local/state/rclone-mount/rclone-mount.log
+LOG_FILE=""
+
+# Extra rclone mount flags, one argument per array element.
+RCLONE_FLAGS=(
+  --vfs-cache-mode full
+  --vfs-write-back 3s
+  --dir-cache-time 5s
+  --vfs-cache-max-size 500M
+  --vfs-read-chunk-size 128M
+  --vfs-read-chunk-size-limit 0
+  --log-level INFO
+)
