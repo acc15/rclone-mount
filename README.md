@@ -246,3 +246,7 @@ PURGE_REMOTE=1 ./uninstall.sh     # also remove the rclone remote
 - Two devices editing the same database at once = last write wins. Keep KeePassXC backups and use merge if it happens.
 - This is the *mount* model: no manual `rclone copy` or `bisync` step.
 - On Windows, a kernel driver (WinFsp) is unavoidable for a real folder mount. The alternative is a WebDAV drive, which is a different and more fragile model.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
